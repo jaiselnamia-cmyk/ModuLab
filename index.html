@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>IoE Smart Lab Table | Capstone Project</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+</head>
+<body>
+
+  <!-- ── NAV ── -->
+  <nav>
+    <a href="#" class="nav-logo-link">
+       <img src="images/logo_modulab.png" alt="ModuLab Logo" class="nav-logo-img"/>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#abstract">Abstract</a></li>
+      <li><a href="#objectives">Objectives</a></li>
+      <li><a href="#architecture">Architecture</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#demo">Demo</a></li>
+      <li><a href="#technologies">Technologies</a></li>
+      <li><a href="#team">Team</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <!-- Hamburger Button -->
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    
+  </nav>
+<!-- ── LIGHTBOX ── -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose">✕</button>
+    <img class="lightbox-img" id="lightboxImg" src="" alt="Preview" />
+  </div>
+
+  <!-- ── HERO ── -->
+  <section class="hero" id="about">
+    <div class="hero-glow"></div>
+    <div class="hero-glow2"></div>
+
+    <div class="hero-content">
+      <!-- LEFT: Text -->
+      <div class="hero-text">
+        <h1>
+          Design &amp; Development of an<br/>
+          <span>IoE-Enabled Modular Smart</span><br/>
+          Multifunctional Laboratory Table
+        </h1>
+        <p class="hero-desc">
+          A smart laboratory workstation for building electronics education — integrating embedded controllers,
+          sensors, RFID technology, and network connectivity for automated operation, real-time monitoring,
+          and centralized data management.
+        </p>
+        <div class="hero-cta">
+          <a href="#objectives" class="btn btn-primary">Explore Project</a>
+          <a href="#team" class="btn btn-outline">Meet the Team</a>
+        </div>
+      </div>
+
+      <!-- RIGHT: 3D Model Viewer -->
+      <div class="hero-image">
+        <div class="tinkercad-wrapper">
+          <model-viewer
+            class="tinkercad-embed"
+            src="lab-table.glb"
+            alt="ModuLab Smart Laboratory Table 3D Model"
+            auto-rotate
+            camera-controls
+            shadow-intensity="1"
+            exposure="1"
+            ar
+          ></model-viewer>
+          <p class="tinkercad-label">Click & drag to rotate · Scroll to zoom</p>
+        </div>
+      </div>
+  </section>
+
+  <!-- ── ABSTRACT ── -->
+  <section id="abstract">
+    <div class="container">
+      <p class="section-label fade-in">Research Overview</p>
+      <h2 class="section-title fade-in">Abstract</h2>
+      <div class="section-divider fade-in"></div>
+
+      <div class="abstract-box fade-in">
+        <p>
+          This study presents the design and development of an Internet of Everything (IoE)-enabled 
+          modular smart multifunctional laboratory table intended for building electronics education. 
+          The proposed system integrates an Arduino Mega 2560 as the primary embedded controller, 
+          managing physical components such as Force Sensitive Resistors (FSR) for component 
+          detection, a GA25-370 DC geared motor for automated drawer operation, limit switches, 
+          LED indicators, a buzzer for alerts, and an LCD display for battery monitoring.
+        </p>
+        <p>
+          A Raspberry Pi 5 serves as the central bridge, handling RFID-based user authentication 
+          via an RC522 reader and facilitating bidirectional communication with Firebase — enabling 
+          real-time data synchronization between the hardware and a Flutter-based mobile application. 
+          The mobile app provides administrators and instructors with live table monitoring, remote 
+          control, RFID user registration, session history, and push notifications.
+        </p>
+        <p>
+          The system aims to enhance laboratory safety through automated control mechanisms, 
+          improve equipment accountability through smart drawer inventory detection, and streamline 
+          session management through centralized data logging. The overall functionality, reliability, 
+          and usability of the system will be evaluated through comprehensive testing and structured 
+          user feedback.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── OBJECTIVES ── -->
+  <section id="objectives">
+    <div class="container">
+      <p class="section-label fade-in">What we aim to achieve</p>
+      <h2 class="section-title fade-in">Project Objectives</h2>
+      <div class="section-divider fade-in"></div>
+      <div class="objectives-grid">
+
+        <div class="obj-card fade-in">
+          <div class="obj-number">01</div>
+          <p>Design a modular laboratory table suitable for building electronics experiments, allowing flexible configurations and adaptability.</p>
+        </div>
+
+        <div class="obj-card fade-in">
+          <div class="obj-number">02</div>
+          <p>Integrate IoE (Internet of Everything) technologies for real-time monitoring and data acquisition across all table components.</p>
+        </div>
+
+        <div class="obj-card fade-in">
+          <div class="obj-number">03</div>
+          <p>Implement RFID-based access control and session logging for secure and traceable laboratory usage.</p>
+        </div>
+
+        <div class="obj-card fade-in">
+          <div class="obj-number">04</div>
+          <p>Enhance laboratory safety through automated control mechanisms that respond to sensor inputs and predefined conditions.</p>
+        </div>
+
+        <div class="obj-card fade-in">
+          <div class="obj-number">05</div>
+          <p>Evaluate the system's overall functionality, reliability, and usability through comprehensive testing and user feedback.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  
+  <!-- ── SYSTEM ARCHITECTURE ── -->
+  <section id="architecture" class="arch-section">
+    <div class="container">
+      <p class="section-label fade-in">How it all comes together</p>
+      <h2 class="section-title fade-in">System Architecture</h2>
+      <div class="section-divider fade-in"></div>
+      <div class="arch-grid fade-in">
+        <div class="arch-block" data-layer="hardware">
+          <h4>Hardware Layer</h4>
+          <p>Arduino Mega 2560 controls all physical components — drawer motor, FSR sensors, LEDs, buzzer, and battery display.</p>
+          <span class="arch-hint">Click to preview ↗</span>
+        </div>
+
+        <div class="arch-block" data-layer="access">
+          <h4>Access Control Layer</h4>
+          <p>Raspberry Pi 5 manages RFID authentication, session logging, and acts as the bridge between hardware and cloud.</p>
+          <span class="arch-hint">Click to preview ↗</span>
+        </div>
+
+        <div class="arch-block" data-layer="cloud">
+          <h4>Cloud Layer</h4>
+          <p>Firebase handles bidirectional data flow — storing logs, relaying commands, sending push notifications, and managing users.</p>
+          <span class="arch-hint">Click to preview ↗</span>
+        </div>
+
+        <div class="arch-block" data-layer="app">
+          <h4>Mobile App Layer</h4>
+          <p>Flutter app lets admins monitor table status, register RFID users, view session logs, control the table, and receive alerts.</p>
+          <span class="arch-hint">Click to preview ↗</span>
+        </div>
+
+      </div>
+
+      <!-- Full Architecture Overview -->
+      <div class="arch-overview fade-in">
+        <p class="arch-overview-label">Full System Architecture Diagram</p>
+        <img src="images/architecture/system-architecture.png"
+             alt="ModuLab Full System Architecture"
+             class="arch-overview-img arch-lightbox-trigger"
+             style="cursor: zoom-in;" />
+
+        <div class="arch-overview-desc">
+            <p>The ModuLab system is structured into four interconnected layers that work together to deliver a smart, IoE-enabled laboratory table experience.</p>
+            <p>The first layer is the Hardware Layer, built around the <strong>Arduino Mega 2560</strong> as the primary embedded controller. This layer manages all physical components directly attached to the smart laboratory table. The Force Sensitive Resistor (FSR) detects whether components are present or missing inside the drawer by registering changes in pressure, while the GA25-370 DC Geared Motor physically opens and closes the drawer compartment based on commands from the Arduino. A Limit Switch signals the Arduino when the drawer has reached its fully open or fully closed position, automatically stopping the motor. Supporting components include LED Indicators that provide visual status feedback, a Buzzer that sounds audio alerts for unauthorized access or missing components, and an LCD I2C Display that shows the current 12V battery percentage directly on the table.</p>
+            <p>The second layer is the Access Control Layer, managed by the <strong>Raspberry Pi 5</strong>, which serves as the central bridge of the entire system. An RFID RC522 reader connected via SPI interface reads the UID of a user's MIFARE card upon tap. The Raspberry Pi validates the card, grants or denies access, and logs the session details including user identity and timestamps. It communicates downward to the Arduino Mega via USB Serial cable — sending commands such as opening the drawer and receiving sensor data such as FSR readings and battery levels. It simultaneously communicates upward to Firebase via Wi-Fi, pushing real-time data to the cloud and listening for remote commands sent from the Flutter mobile application.</p>
+            <p>The third layer is the Cloud Layer, powered by <strong>Firebase</strong>, which serves as the real-time cloud backbone enabling bidirectional communication between the Raspberry Pi and the Flutter app. Firestore Database permanently stores structured data including user profiles, session records, and event history. The Realtime Database streams live table status such as drawer state, FSR values, and active user information instantly to the mobile app. Firebase Authentication manages login credentials for administrators and instructors, while Cloud Messaging (FCM) delivers push notifications to the mobile app whenever alerts are triggered such as unauthorized access, missing components, or low battery.</p>
+            <p>The fourth and final layer is the Mobile App Layer, built using <strong>Flutter</strong> and available on both Android and iOS. This layer serves as the primary user-facing interface for monitoring and control, connecting exclusively through Firebase. It provides real-time monitoring of live sensor readings and table status, remote control of the drawer and power management, RFID user registration for new MIFARE cards, a full session history and attendance log, and real-time push notifications for all system alerts.</p>
+            <p>Together, these four layers form a seamless data flow — from a physical interaction on the table, through the embedded controller and Raspberry Pi bridge, synchronized via Firebase to the cloud, and delivered instantly to the Flutter mobile application.</p>
+          </div>
+      </div>
+
+        <!-- VISUAL PREVIEW PANEL -->
+      <div class="arch-preview" id="archPreview">
+        <div class="arch-preview-inner">
+          <button class="arch-preview-close" id="archClose">✕</button>
+          <div class="arch-preview-content" id="archPreviewContent"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── FEATURES ── -->
+  <section id="features">
+    <div class="container">
+      <p class="section-label fade-in">Built-in capabilities</p>
+      <h2 class="section-title fade-in">Key Features</h2>
+      <div class="section-divider fade-in"></div>
+      <div class="features-list">
+
+        <div class="feature-card fade-in" data-video="demo-rfid">
+          <div>
+            <h4>RFID Monitoring<span class="feature-demo-tag">▶ Demo</span></h4>
+            <p>Contactless identification for user authentication, session time tracking, and attendance logging.</p>
+          </div>
+        </div>
+
+        <div class="feature-card fade-in" data-video="demo-ioe">
+          <div>
+            <h4>IoE Integration<span class="feature-demo-tag">▶ Demo</span></h4>
+            <p>All table subsystems are interconnected and accessible remotely through a unified network protocol.</p>
+          </div>
+        </div>
+
+        <div class="feature-card fade-in" data-video="demo-access">
+          <div>
+            <h4>Smart Access Control<span class="feature-demo-tag">▶ Demo</span></h4>
+            <p>Role-based access ensures only authorized users can power on the table and use specific modules.</p>
+          </div>
+        </div>
+
+        <div class="feature-card fade-in" data-video="demo-realtime">
+          <div>
+            <h4>Real-Time Monitoring<span class="feature-demo-tag">▶ Demo</span></h4>
+            <p>Live dashboard displays voltage, current, temperature, and other parameters from all table modules.</p>
+          </div>
+        </div>
+
+        <div class="feature-card fade-in" data-video="demo-safety">
+          <div>
+            <h4>Automated Safety Controls<span class="feature-demo-tag">▶ Demo</span></h4>
+            <p>Threshold-triggered breakers and alerts automatically protect equipment and students from hazards.</p>
+          </div>
+        </div>
+
+        <div class="feature-card fade-in" data-video="demo-modular">
+          <div>
+            <h4>Modular Configuration<span class="feature-demo-tag">▶ Demo</span></h4>
+            <p>Plug-and-play module design allows the table layout to be reconfigured for different experiments.</p>
+          </div>
+        </div>
+
+        <div class="feature-card fade-in" data-video="demo-logging">
+          <div>
+            <h4>Centralized Data Logging<span class="feature-demo-tag">▶ Demo</span></h4>
+            <p>All sessions, sensor events, and system logs are stored and retrievable from a central database.</p>
+          </div>
+        </div>
+
+        <div class="feature-card fade-in" data-video="demo-power">
+          <div>
+            <h4>Power Management<span class="feature-demo-tag">▶ Demo</span></h4>
+            <p>Smart relays and power distribution modules allow controlled power delivery to each workstation slot.</p>
+          </div>
+        </div>
+
+        <div class="feature-card fade-in" data-video="demo-alerts">
+          <div>
+            <h4>Alerts &amp; Notifications<span class="feature-demo-tag">▶ Demo</span></h4>
+            <p>System sends real-time alerts to instructors when safety thresholds are exceeded or access is denied.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+<!-- ── DEMO ── -->
+  <section id="demo" class="demo-section">
+    <div class="container">
+      <p class="section-label fade-in">See it in action</p>
+      <h2 class="section-title fade-in">Project Demo</h2>
+      <div class="section-divider fade-in"></div>
+
+      <div class="demo-layout fade-in">
+
+        <!-- LEFT: Video Player -->
+        <div class="demo-player-box">
+          <div class="demo-now-playing">
+            <span class="demo-playing-dot"></span>
+            <span id="demoNowPlaying">Full Project Overview</span>
+          </div>
+          <video
+            id="demoPlayer"
+            class="demo-video"
+            src="videos/demo-main.mp4"
+            controls
+            playsinline
+          >
+            Your browser does not support the video tag.
+          </video>
+          <p class="demo-video-desc" id="demoVideoDesc">
+            Watch the complete ModuLab smart laboratory table system in action — from RFID access to real-time monitoring and remote control via the Flutter app.
+          </p>
+        </div> 
+
+        <!-- FEATURE VIDEO PREVIEW -->
+        <div class="demo-feature-preview" id="demoFeaturePreview">
+          <div class="demo-feature-preview-inner">
+            <button class="demo-feature-close" id="demoFeatureClose">✕</button>
+            <div class="demo-feature-now-playing">
+              <span class="demo-playing-dot"></span>
+              <span id="demoFeatureTitle">Feature Demo</span>
+            </div>
+            <video
+              id="demoFeaturePlayer"
+              class="demo-video"
+              controls
+              playsinline
+            >
+              Your browser does not support the video tag.
+            </video>
+            <p class="demo-video-desc" id="demoFeatureDesc"></p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TECHNOLOGIES ── -->
+  <section id="technologies" class="tech-section">
+    <div class="container">
+      <p class="section-label fade-in">Tools &amp; platforms</p>
+      <h2 class="section-title fade-in">Technologies Used</h2>
+      <div class="section-divider fade-in"></div>
+      <div class="tech-categories fade-in">
+
+        <div class="tech-category">
+          <h4>Hardware</h4>
+          <div class="tech-tags">
+            <span class="tech-tag">Arduino Mega 2560</span>
+            <span class="tech-tag">Raspberry Pi 5</span>
+            <span class="tech-tag">RFID RC522</span>
+            <span class="tech-tag">IR sensors</span>
+            <span class="tech-tag">Geared Motors</span>
+            <span class="tech-tag">Sensors</span>
+          </div>
+        </div>
+
+        <div class="tech-category">
+          <h4>Connectivity</h4>
+          <div class="tech-tags">
+            <span class="tech-tag">Wi-Fi</span>
+            <span class="tech-tag">MQTT Protocol</span>
+            <span class="tech-tag">HTTP / REST API</span>
+            <span class="tech-tag">Serial Communication</span>
+          </div>
+        </div>
+
+        <div class="tech-category">
+          <h4>Software</h4>
+          <div class="tech-tags">
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">HTML / CSS / JS</span>
+            <span class="tech-tag">Arduino IDE</span>
+            <span class="tech-tag">Firebase</span>
+            <span class="tech-tag">Visual Studio Code</span>
+          </div>
+        </div>
+
+        <div class="tech-category">
+          <h4>Frontend / Dashboard</h4>
+          <div class="tech-tags">
+            <span class="tech-tag">HTML / CSS / JS</span>
+            <span class="tech-tag">React</span>
+            <span class="tech-tag">Chart.js</span>
+            <span class="tech-tag">Bootstrap</span>
+          </div>
+        </div>
+
+      </div>
+      <p class="tech-note">⚠️ Technology stack is subject to change as the project progresses.</p>
+    </div>
+  </section>
+
+
+  <!-- ── TEAM ── -->
+  <section id="team">
+    <div class="container">
+      <p class="section-label fade-in">The people behind it</p>
+      <h2 class="section-title fade-in">Meet the Team</h2>
+      <div class="section-divider fade-in"></div>
+      <div class="team-grid">
+
+        <div class="team-card fade-in">
+          <img src="images/BITANTES.png" alt="Mark Joseph Bitantes" class="team-photo"/>
+          <h4>Mark Joseph Bitantes</h4>
+          <span>Hardware Assembly Specialist & Researcher</span>
+        </div>
+
+        <div class="team-card fade-in">
+          <img src="images/DEPAZ.png" alt="Rachelle Ann Depaz" class="team-photo"/>
+          <h4>Rachelle Ann Depaz</h4>
+          <span>Systems Specialist, Mobile Applications Developer & Researcher</span>
+        </div>
+
+        <div class="team-card fade-in">
+          <img src="images/EBDANI.png" alt="Justin Carl Ebdani" class="team-photo"/>
+          <h4>Justin Carl Ebdani</h4>
+          <span>Hardware Integration Technician & Researcher</span>
+        </div>
+
+        <div class="team-card fade-in">
+          <img src="images/NAMIA.png" alt="Jaisel Namia" class="team-photo"/>
+          <h4>Jaisel Namia</h4>
+          <span>Systems Specialist, Web Developer & Researcher</span>
+        </div>
+
+        <div class="team-card fade-in">
+          <img src="images/PANES.png" alt="Marc Cliff Poe Panes" class="team-photo"/>
+          <h4>Marc Cliff Poe Panes</h4>
+          <span>Hardware Systems Specialist, 3D modeler & Researcher</span>
+        </div>
+
+        <div class="team-card fade-in">
+          <img src="images/PILAPIL.png" alt="Pia Claire Pilapil" class="team-photo"/>
+          <h4>Pia Claire Pilapil</h4>
+          <span>Technical Documentation Specialist & Researcher</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+<!-- ── COMMENTS & SUGGESTIONS ── -->
+  <section id="contact">
+    <div class="container">
+      <p class="section-label fade-in">We'd love to hear from you</p>
+      <h2 class="section-title fade-in">Comments & Suggestions</h2>
+      <div class="section-divider fade-in"></div>
+
+      <div class="comments-wrapper">
+
+        <!-- FORM -->
+        <div class="comment-form-box fade-in">
+          <h3>Leave a Message</h3>
+          <p>Have feedback, suggestions, or questions about our project? Drop it below!</p>
+
+          <form id="commentForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Your Name</label>
+                <input type="text" id="name" placeholder="e.g. Juan Dela Cruz" required />
+              </div>
+              <div class="form-group">
+                <label for="email">Email (optional)</label>
+                <input type="email" id="email" placeholder="you@email.com" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" rows="5" placeholder="Share your thoughts, suggestions, or questions..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Submit Comment</button>
+          </form>
+        </div>
+
+        <!-- COMMENTS DISPLAY -->
+        <div class="comments-list-box fade-in">
+          <h3>Recent Comments <span id="commentCount">(0)</span></h3>
+          <div id="commentsList" class="comments-list">
+            <p class="no-comments">No comments yet. Be the first to leave one!</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <p>© 2026 <span>ModuLab — IoE Modular Smart Multifunctional Laboratory Table for Building Electronics</span>. All rights reserved.</p>
+  </footer>
+
+
+  <!-- ── SCROLL ANIMATION SCRIPT ── -->
+  <script src="script.js"></script>
+
+</body>
+</html>
